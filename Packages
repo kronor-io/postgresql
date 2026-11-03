@@ -3620,6 +3620,29 @@ Description: PostgreSQL extension adding support for hypothetical indexes.
  you can know if PostgreSQL will use these indexes or not without having to
  spend resources to create them.
 
+Package: postgresql-18-hypopg
+Source: hypopg
+Version: 1.4.5-1.pgdg24.04+1+custom32k1
+Architecture: arm64
+Maintainer: Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>
+Installed-Size: 206
+Depends: postgresql-18, libc6 (>= 2.38)
+Breaks: postgresql-18-jit-llvm (<< 19)
+Filename: ./postgresql-18-hypopg_1.4.5-1.pgdg24.04+1+custom32k1_arm64.deb
+Size: 68722
+MD5sum: 3d16ca4bab34f6bc733e26c34e65770b
+SHA1: a09728b6fa4d86ae811432c609aca0dbcbaf2473
+SHA256: 0c1a62ccd0fde45e64f5e852bb3e8bb601e093342deb7a2feea4681deefc5e87
+Section: database
+Priority: optional
+Homepage: https://hypopg.readthedocs.io/
+Description: PostgreSQL extension adding support for hypothetical indexes.
+ An hypothetical, or virtual, index is an index that doesn't really exists, and
+ thus doesn't cost CPU, disk or any resource to create.  They're useful to know
+ if specific indexes can increase performance for problematic queries, since
+ you can know if PostgreSQL will use these indexes or not without having to
+ spend resources to create them.
+
 Package: postgresql-18-jit
 Source: postgresql-18
 Version: 18.1-4-custom-32k
