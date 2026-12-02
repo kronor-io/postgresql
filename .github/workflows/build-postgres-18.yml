@@ -185,7 +185,7 @@ jobs:
           pgdg_exts="postgresql-18-pgaudit postgresql-18-postgis-3 postgresql-18-pg-hint-plan postgresql-18-pg-ivm"
           pkgs="$ours $ppa_exts $pgdg_exts"
           echo "Simulating: apt-get install $pkgs"
-          sudo apt-get -s install $pkgs
+          sudo apt-get -s install --allow-downgrades $pkgs
 
           # The simulated install must pick OUR server, not PGDG's 8k one.
           cand=$(apt-cache policy postgresql-18 | awk '/Candidate:/ {print $2}')
