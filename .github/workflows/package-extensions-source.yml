@@ -74,7 +74,7 @@ jobs:
 
           # Force any *custom-32k package to win over the PGDG equivalent so the
           # build compiles against OUR server-dev, not PGDG's stock 8k one.
-          printf 'Package: *\nPin: version *custom-32k\nPin-Priority: 1001\n' \
+          printf 'Package: *\nPin: origin kronor-io.github.io\nPin-Priority: 1001\n' \
             | sudo tee /etc/apt/preferences.d/kronor-custom
 
       - name: Determine target LLVM major (match PGDG)

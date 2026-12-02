@@ -178,7 +178,7 @@ jobs:
           curl -s --compressed "https://kronor-io.github.io/postgresql/kronor_postgresql.list" | sudo tee /etc/apt/sources.list.d/kronor_postgresql.list
           curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/pgdg.gpg
           echo "deb http://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
-          printf 'Package: *\nPin: version %s\nPin-Priority: 1001\n\nPackage: *\nPin: origin kronor-io.github.io\nPin-Priority: 600\n\nPackage: *\nPin: release o=apt.postgresql.org\nPin-Priority: 500\n' "$ver" \
+          printf 'Package: *\nPin: origin ""\nPin-Priority: 1001\n\nPackage: *\nPin: origin kronor-io.github.io\nPin-Priority: 600\n\nPackage: *\nPin: release o=apt.postgresql.org\nPin-Priority: 500\n' \
             | sudo tee /etc/apt/preferences.d/kronor-custom
           # Do not let the build-only apt.llvm.org repo mask a runtime dependency
           # hosts cannot satisfy from Noble + PGDG.
