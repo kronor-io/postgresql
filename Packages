@@ -4311,6 +4311,31 @@ Description: PostgreSQL Partition Manager
  automatically run partition maintenance without the need of an external
  scheduler (cron, etc) in most cases.
 
+Package: postgresql-18-partman
+Source: pg-partman
+Version: 5.5.1-1.pgdg24.04+1+custom32k1
+Architecture: arm64
+Maintainer: Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>
+Installed-Size: 8342
+Depends: python3, python3-psycopg2, postgresql-18, libc6 (>= 2.17)
+Filename: ./postgresql-18-partman_5.5.1-1.pgdg24.04+1+custom32k1_arm64.deb
+Size: 243888
+MD5sum: 020fc43e481b68017cbd73877538df99
+SHA1: 0da831debe592d9ed5edaf50272cf7deb50aec2a
+SHA256: 61c3ee6ce30d108856ede3e7164bb0bf9ee4873a18640500bd6f60c28edcce82
+Section: database
+Priority: optional
+Homepage: https://github.com/pgpartman/pg_partman
+Description: PostgreSQL Partition Manager
+ pg_partman is a PostgreSQL extension to create and manage both time-based and
+ serial-based table partition sets. Sub-partitioning is also supported. Child
+ table & trigger function creation is all managed by the extension itself.
+ Tables with existing data can also have their data partitioned in easily
+ managed smaller batches. Optional retention policy can automatically drop
+ partitions no longer needed. A background worker (BGW) process is included to
+ automatically run partition maintenance without the need of an external
+ scheduler (cron, etc) in most cases.
+
 Package: postgresql-18-periods
 Source: postgresql-periods
 Version: 1.2.3-2.pgdg24.04+1+custom32k1
