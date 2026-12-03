@@ -107,6 +107,8 @@ jobs:
       - name: Build ${{ matrix.ext }} against the 32k server
         run: |
           set -euo pipefail
+          # Skip <!nocheck> build-deps (pgtap, postgresql-all); tests don't run.
+          export DEB_BUILD_PROFILES=nocheck
           ext="${{ matrix.ext }}"
           work="$RUNNER_TEMP/src"
           mkdir -p "$work" && cd "$work"
