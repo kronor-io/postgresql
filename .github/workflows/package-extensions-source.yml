@@ -94,7 +94,7 @@ jobs:
             | sudo tee /etc/apt/sources.list.d/llvm-${LLVM_VERSION}.list
 
           sudo apt-get update
-          sudo apt-get install -y build-essential debhelper dh-exec fakeroot \
+          sudo apt-get install -y --allow-downgrades build-essential debhelper dh-exec fakeroot \
             clang-${LLVM_VERSION} llvm-${LLVM_VERSION} lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-dev \
             postgresql-server-dev-${PG_MAJOR} postgresql-common-dev
 
@@ -107,6 +107,8 @@ jobs:
       - name: Build ${{ matrix.ext }} against the 32k server
         run: |
           set -euo pipefail
+          # Skip <!nocheck> build-deps (pgtap, postgresql-all); tests don't run.
+          export DEB_BUILD_PROFILES=nocheck
           ext="${{ matrix.ext }}"
           work="$RUNNER_TEMP/src"
           mkdir -p "$work" && cd "$work"
@@ -127,7 +129,7 @@ jobs:
           done
           pg_buildext updatecontrol
           grep -nE 'postgresql-server-dev|^Package:' debian/control
-          sudo mk-build-deps -i -r -t 'apt-get -y -o Debug::pkgProblemResolver=yes --no-install-recommends' debian/control
+          sudo mk-build-deps -P nocheck -i -r -t 'apt-get -y -o Debug::pkgProblemResolver=yes --no-install-recommends' debian/control
 
           # Match the extension's LLVM to the server's (best effort; not all
           # extensions carry an llvm build-dep).
